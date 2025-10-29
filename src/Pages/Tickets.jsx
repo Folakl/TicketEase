@@ -1,20 +1,11 @@
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import {  useEffect } from "react";
 import { useAuth } from "../Components/TicketContext";
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout, total,open,resolved } = useAuth();
 
-  const [tickets, setTickets] = useState([
-    { title: "Bug in login form", status: "open" },
-    { title: "UI misalignment", status: "in_progress" },
-    { title: "Payment issue fixed", status: "closed" },
-  ]);
-
-  const total = tickets.length;
-  const open = tickets.filter((t) => t.status === "open").length;
-  const resolved = tickets.filter((t) => t.status === "closed").length;
 
   const handleLogout = () => {
     logout();
@@ -28,7 +19,7 @@ export default function Dashboard() {
   return (
     <section className="max-w-[1440px] mx-auto px-6 py-10 min-h-screen bg-gray-50">
       <h2 className="text-lg font-medium text-gray-600 mb-2">
-        Welcome back {user?.name || user?.email}
+        Welcome back {user?.name}
       </h2>
 
       <h2 className="text-3xl font-bold text-gray-800 text-center mb-10">

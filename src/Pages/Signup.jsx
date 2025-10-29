@@ -11,17 +11,17 @@ const Signup = () => {
   const [showpassword, setShowpassword] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // ✅ Toggle password visibility
+  
   const handleTogglepassword = () => {
     setShowpassword(!showpassword);
   };
 
-  // ✅ Input change
+
   const handleChange = (e) => {
     setFormdata({ ...formdata, [e.target.name]: e.target.value });
   };
 
-  //  Form validation
+
   const validateForm = () => {
     let newError = {};
 
@@ -148,7 +148,7 @@ const Signup = () => {
         </Link>
       </div>
 
-      {/* ✅ Toast overlay */}
+      {/*Toast overlay */}
       {toast && (
         <Toast
           message={toast.message}

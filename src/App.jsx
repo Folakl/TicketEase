@@ -9,6 +9,7 @@ import Signup from "./Pages/Signup";
 import Login from "./Pages/Login";
 import ProtectedRoute from "./Components/ProtectedRoute";
 import TicketManagement from "./Pages/TicketManagement";
+import EditTicket from "./Components/EditTicket";
 export default function App() {
   return (
     <Router>
@@ -49,6 +50,10 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/tickets/:id" element={<ProtectedRoute>
+            <EditTicket />
+          </ProtectedRoute>} />
+
         </Routes>
       </main>
       <Footer />
